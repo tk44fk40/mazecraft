@@ -181,12 +181,14 @@ def generate(
     goal: Coord | None = None,
 ) -> Maze: ...
 
+
 def solve(
     maze: Maze,
     *,
     start: Coord | None = None,
     goal: Coord | None = None,
 ) -> list[Coord]: ...
+
 
 def render_svg(
     maze: Maze,
@@ -195,11 +197,13 @@ def render_svg(
     solution: Sequence[Coord] | None = None,
 ) -> str: ...
 
+
 def render_text(
     maze: Maze,
     *,
     solution: Sequence[Coord] | None = None,
 ) -> str: ...
+
 
 def list_algorithms() -> list[str]: ...
 ```

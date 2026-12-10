@@ -17,11 +17,12 @@
 - `src/mazecraft/` および `tests/` 初期ディレクトリ・空モジュール配置
 - `uv sync --python 3.12` で開発環境構築および `ruff` / `basedpyright` / `pytest` の動作確認
 
-### Phase 2: コア・生成・解法モジュール実装（次フェーズ）
-- `errors.py`, `core/types.py`, `core/grid.py`, `core/maze.py`
+### Phase 2: コア・生成・解法モジュール実装（完了）
+- 機能ブランチ: `feat/phase2-core-generators-solvers`
+- `errors.py`（Phase 1 で実装済み・仕様確認済み）, `core/types.py`, `core/grid.py`, `core/maze.py`
 - `generators/base.py`, `generators/registry.py`, `generators/backtracker.py`, `generators/kruskal.py`
 - `solvers/base.py`, `solvers/bfs.py`
-- 単体テスト作成（連結性・完全迷路性・シード再現性・境界値・異常系・最短経路検証）
+- 単体テスト作成（連結性・完全迷路性・シード再現性・境界値・異常系・最短経路・非連結グラフ・抽象グリッド検証）
 
 ### Phase 3: 描画エンジン実装
 - `renderers/base.py`, `renderers/svg.py`（`SvgStyle`, `SvgRenderer`, 壁セグメント結合, `open_entrances`, 解答ライン）, `renderers/text.py`
@@ -47,3 +48,6 @@
 - 2026-12-11: ルート直下 [AGENTS.md](../AGENTS.md) および [autonomous-code-workflow](../.agents/skills/autonomous-code-workflow/SKILL.md) を作成。
 - 2026-12-11: 初期基盤一式（14ファイル）を `main` にコミット（`d01ec03`）。
 - 2026-12-11: 会話間の継続開発のため、計画書・タスクリストを `docs/implementation_plan.md` / `docs/task.md` へ配置し Git 管理化。
+- 2026-12-11: Phase 2 着手。`feat/phase2-core-generators-solvers` ブランチを作成し、`core` / `generators` / `solvers` のインターフェース・型・Docstring について合意完了。
+- 2026-12-11: Phase 2 実装・検証完了。TDD 単体テスト先行作成 → 実装 → サブエージェントによる 6 観点レビューと改善反映（`bfs.py` の `O(1)` 範囲検証化、非連結グリッドでの生成器挙動統一、テスト強化等）を実施。`ruff` / `basedpyright` エラー 0 件、`pytest` 全 65 件通過（Phase 2 実装対象カバレッジ 100%、全体 99%）。
+- 2026-12-11: `AGENTS.md` §5 にテストコードの可読性・Docstring/コメント指針を追記（`pyproject.toml` の `"D"` 免除は維持）し、全テストファイルへ日本語 Docstring および補足コメントを追記して再検証完了。
