@@ -1,4 +1,6 @@
-"""パッケージ基盤・例外階層・CLI プレースホルダーのスモークテスト."""
+"""パッケージ基盤・例外階層・CLI のスモークテスト."""
+
+import pytest
 
 import mazecraft
 from mazecraft.cli import main
@@ -15,8 +17,14 @@ def test_error_hierarchy() -> None:
     assert issubclass(UnknownAlgorithmError, MazecraftError)
     assert issubclass(UnknownAlgorithmError, KeyError)
     assert issubclass(NoPathError, MazecraftError)
+    assert str(UnknownAlgorithmError("未登録: foo")) == "未登録: foo"
 
 
-def test_cli_placeholder() -> None:
-    """CLI プレースホルダーが正常終了コード 0 を返すことを確認する."""
-    assert main([]) == 0
+def test_cli_list_algorithms_smoke(capsys: pytest.CaptureFixture[str]) -> None:
+    """CLI の list-algorithms サブコマンドが正常終了し登録アルゴリズムを出力することを確認する."""
+    exit_code = main(["list-algorithms"])
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+    assert "dfs" in captured.out
+    assert "kruskal" in captured.out

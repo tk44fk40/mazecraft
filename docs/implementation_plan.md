@@ -29,10 +29,11 @@
 - `renderers/base.py`, `renderers/_rect.py`, `renderers/svg.py`（`SvgStyle`, `SvgRenderer`, 壁セグメント結合, `open_entrances`, 解答ライン）, `renderers/text.py`
 - 単体テスト作成（`test_svg_style.py`, `test_renderers_svg.py`, `test_renderers_text.py`）
 
-### Phase 4: トップレベル API & CLI 実装
-- `__init__.py`（ファサード関数・主要クラスのエクスポート）
-- `cli.py`（`generate`, `list-algorithms` サブコマンド）, `__main__.py`
-- CLI テスト・統合テスト作成（ファイル出力・標準出力・異常引数ハンドリング）
+### Phase 4: トップレベル API & CLI 実装（完了）
+- 機能ブランチ: `feat/phase4-api-cli`
+- `__init__.py`（ファサード関数 `generate` / `solve` / `render_svg` / `render_text` / `list_algorithms` および主要コンポーネント・例外の再エクスポート）
+- `cli.py`（`build_parser`, `main`, `generate` / `list-algorithms` サブコマンド）, `__main__.py`, `errors.py`（`UnknownAlgorithmError.__str__` 整形）
+- 単体・統合テスト作成（`test_api.py`, `test_cli.py`, `test_cli_options.py`, `test_smoke.py` 更新）
 
 ### Phase 5: ドキュメント更新 & 最終品質検証
 - [README.md](../README.md) にインストール手順・Python API 例・CLI 例を追記
@@ -54,3 +55,5 @@
 - 2026-12-11: `AGENTS.md` §5 にテストコードの可読性・Docstring/コメント指針を追記（`pyproject.toml` の `"D"` 免除は維持）し、全テストファイルへ日本語 Docstring および補足コメントを追記して再検証完了。
 - 2026-12-11: Phase 3 着手。`feat/phase3-renderers` ブランチを作成し、`renderers`（`Renderer`, `SvgStyle`, `SvgRenderer`, `TextRenderer`）のインターフェース・型・実装細部について合意完了。
 - 2026-12-11: Phase 3 実装・検証完了。TDD 単体テスト先行作成 → 実装 → サブエージェントによる 6 観点レビューと改善反映（`SvgStyle` の `bool` 拒否、`TextRenderer` の制御文字拒否、`renderers/_rect.py` への矩形グリッドヘルパー分離、デッドコード解消、`test_svg_style.py` 分割による全ファイル 300 行以下化）を実施。`ruff` / `basedpyright` エラー 0 件、`pytest` 全 120 件通過（Phase 3 実装対象カバレッジ 100%、全体 99%）。
+- 2026-12-11: Phase 4 着手。`feat/phase4-api-cli` ブランチを作成し、トップレベル API（`__init__.py`）および CLI（`cli.py`）のインターフェース・細部仕様について合意完了。
+- 2026-12-11: Phase 4 実装・検証完了。TDD テスト先行作成 → 実装 → サブエージェントによる 6 観点レビューと改善反映（`UnknownAlgorithmError.__str__` の引用符崩れ解消、CLI サブコマンドの辞書ディスパッチ化、`_handle_list_algorithms` の簡素化、デフォルト値・空レジストリ・動的カスタム登録結合テスト補強）を実施。`ruff` / `basedpyright` エラー 0 件、`pytest` 全 157 件通過（Phase 4 実装対象カバレッジ 100%、全体 99%）。
