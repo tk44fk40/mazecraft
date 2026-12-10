@@ -1,0 +1,49 @@
+# 実装計画・作業履歴 (Implementation Plan & Log)
+
+## 方針・決定事項
+- **詳細仕様**: [docs/design.md](./design.md) を Single Source of Truth とする。
+- **開発ルール・手順**: [AGENTS.md](../AGENTS.md) および [autonomous-code-workflow](../.agents/skills/autonomous-code-workflow/SKILL.md) に準拠する。
+- **アーキテクチャ**: 二層構造（内部は `Grid`/`Generator`/`Solver`/`Renderer` を疎結合分離 ＋ トップレベル便利関数）。
+- **技術スタック**: Python `>=3.12`、ランタイム完全ゼロ依存、`uv` + `hatchling` + `src/` レイアウト + `ruff` + `basedpyright` (`standard`) + `pytest` + `pytest-cov`。
+- **座標・仕様**: `(x, y)` 座標系（左上 `(0,0)`）、`open_entrances: bool = True`、初期アルゴリズムは `dfs`（反復スタック実装）と `kruskal`（Union-Find）、解法は BFS、出力は SVG と簡易 Unicode テキスト。
+- **Git 運用**: 機能ブランチ（例: `feat/<機能名>`）＋ローカルコミット中心（Issue / PR / スカッシュマージは任意）。
+
+---
+
+## 実装フェーズ計画
+
+### Phase 1: プロジェクト基盤構築（完了）
+- `pyproject.toml` 作成（`hatchling`, `src/mazecraft`, `[project.scripts]`, `ruff`, `basedpyright`, `pytest` 設定）
+- `src/mazecraft/` および `tests/` 初期ディレクトリ・空モジュール配置
+- `uv sync --python 3.12` で開発環境構築および `ruff` / `basedpyright` / `pytest` の動作確認
+
+### Phase 2: コア・生成・解法モジュール実装（次フェーズ）
+- `errors.py`, `core/types.py`, `core/grid.py`, `core/maze.py`
+- `generators/base.py`, `generators/registry.py`, `generators/backtracker.py`, `generators/kruskal.py`
+- `solvers/base.py`, `solvers/bfs.py`
+- 単体テスト作成（連結性・完全迷路性・シード再現性・境界値・異常系・最短経路検証）
+
+### Phase 3: 描画エンジン実装
+- `renderers/base.py`, `renderers/svg.py`（`SvgStyle`, `SvgRenderer`, 壁セグメント結合, `open_entrances`, 解答ライン）, `renderers/text.py`
+- 単体テスト作成（SVG の XML パース検証、スタイル反映、開口部検証、透過背景、テキスト出力検証）
+
+### Phase 4: トップレベル API & CLI 実装
+- `__init__.py`（ファサード関数・主要クラスのエクスポート）
+- `cli.py`（`generate`, `list-algorithms` サブコマンド）, `__main__.py`
+- CLI テスト・統合テスト作成（ファイル出力・標準出力・異常引数ハンドリング）
+
+### Phase 5: ドキュメント更新 & 最終品質検証
+- [README.md](../README.md) にインストール手順・Python API 例・CLI 例を追記
+- `ruff check .`, `ruff format --check .`, `basedpyright`, `pytest --cov=mazecraft --cov-report=term-missing` の全パス確認
+- サブエージェントによる実装レビュー・妥当性検証
+
+---
+
+## 作業履歴
+- 2026-12-11: リポジトリ初期状態確認（`main` ブランチ、初期3ファイルのみ）。
+- 2026-12-11: ユーザーとの対話により v0.1 仕様・技術スタックを確定（他リポジトリ `youtube_tts` / `lumi_companion` の `basedpyright` / `ruff` / `hatchling` 設定も参照・整合）。
+- 2026-12-11: [docs/design.md](./design.md) を作成。
+- 2026-12-11: Phase 1 完了（`pyproject.toml`・`src/mazecraft/` 骨格・`tests/test_smoke.py` 作成、`uv sync --python 3.12` 完了、`ruff check` / `basedpyright` / `pytest` / `mazecraft` CLI 疎通確認済み）。なお `ruff 0.17.7` の `format --check` が `docs/design.md` 内のコードブロック空行差分を検出。
+- 2026-12-11: ルート直下 [AGENTS.md](../AGENTS.md) および [autonomous-code-workflow](../.agents/skills/autonomous-code-workflow/SKILL.md) を作成。
+- 2026-12-11: 初期基盤一式（14ファイル）を `main` にコミット（`d01ec03`）。
+- 2026-12-11: 会話間の継続開発のため、計画書・タスクリストを `docs/implementation_plan.md` / `docs/task.md` へ配置し Git 管理化。
